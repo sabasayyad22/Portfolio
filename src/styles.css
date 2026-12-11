@@ -1128,3 +1128,124 @@ button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration
     font-size: 14px;
   }
 }
+
+
+
+/* ===== MARELLI EXPERIENCE: TWO-COLUMN SHOWCASE ===== */
+
+.experience-item-marelli {
+  grid-template-columns: 115px minmax(220px, 0.9fr) minmax(290px, 1.1fr) 48px;
+  align-items: start;
+  gap: 20px;
+}
+
+.experience-item-marelli .experience-content {
+  min-width: 0;
+}
+
+.experience-showcase-column {
+  min-width: 0;
+  width: 100%;
+  align-self: stretch;
+}
+
+.experience-item-marelli .marelli-project-showcase {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 330px;
+  margin-top: 0;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.experience-item-marelli .marelli-showcase-heading {
+  margin-bottom: 10px;
+}
+
+.experience-item-marelli .marelli-carousel-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.experience-item-marelli .marelli-deck {
+  width: 100%;
+}
+
+.experience-item-marelli .marelli-deck-stage {
+  width: min(100%, 220px);
+  height: 165px;
+}
+
+.experience-item-marelli .marelli-project-description {
+  width: 100%;
+  text-align: center;
+}
+
+.experience-item-marelli .marelli-project-dots {
+  justify-content: center;
+  margin-top: 10px;
+}
+
+@media (max-width: 1050px) {
+  .experience-item-marelli {
+    grid-template-columns: 100px minmax(0, 1fr) 48px;
+    gap: 18px;
+  }
+
+  .experience-item-marelli .experience-date {
+    grid-column: 1 / -1;
+  }
+
+  .experience-item-marelli .experience-content {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .experience-item-marelli .experience-icon {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .experience-showcase-column {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .experience-item-marelli {
+    grid-template-columns: minmax(0, 1fr) 38px;
+    gap: 14px;
+  }
+
+  .experience-item-marelli .experience-date {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .experience-item-marelli .experience-content {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .experience-item-marelli .experience-icon {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .experience-showcase-column {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .experience-item-marelli .marelli-project-showcase {
+    min-height: 310px;
+  }
+}

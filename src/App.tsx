@@ -17,33 +17,35 @@ const projects: Project[] = [
     number: '01', name: 'PawPrints', type: 'Full-stack pet healthcare platform', year: '2024',
     description: 'A pet healthcare web application designed to make everyday pet care more accessible and organised.',
     stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB'], accent: '#D8A6FF', preview: 'paw',
+    link: 'https://paw-prints-rosy.vercel.app/',
     details: ['Built a responsive frontend and backend APIs.', 'Implemented authentication and database integration.', 'Used MongoDB for efficient data storage and management.']
   },
   {
     number: '02', name: 'Wanderlust', type: 'AI travel planner', year: '2026',
     description: 'An AI-powered travel companion bringing itinerary planning, destination discovery and practical trip tools together.',
     stack: ['React', 'FastAPI', 'Python', 'Ollama', 'SQLite'], accent: '#A7D9C5', preview: 'wander',
+    link: 'https://wander-lust-two-mu.vercel.app/',
     details: ['Local LLM-powered itinerary generation.', 'Weather, currency and place discovery integrations.', 'Trip planning, saved trips and travel tools.']
   },
   {
     number: '03', name: 'ORAYA', type: 'Interactive jewellery experience', year: '2026',
     description: 'A story-led jewellery storefront with an editorial visual language, interactive archive and demo checkout experience.',
     stack: ['React', 'Vite', 'TypeScript', 'CSS'], accent: '#E6B5A4', preview: 'oraya',
-    link: 'https://oraya-silk.vercel.app',
+    link: 'https://oraya-silk.vercel.app/',
     details: ['Editorial product presentation and page-turn interaction.', 'Responsive shopping interface.', 'Demo payment confirmation flow without a live payment gateway.']
   },
   {
     number: '04', name: 'Yumzo', type: 'Food discovery & ordering', year: '2026',
     description: 'A food discovery and ordering experience focused on warm visuals, appetising presentation and a smooth customer journey.',
     stack: ['React', 'FastAPI', 'Python', 'SQLite'], accent: '#F0A18A', preview: 'yumzo',
-    link: 'https://yumzo-dusky.vercel.app',
+    link: 'https://yumzo-dusky.vercel.app/',
     details: ['Restaurant discovery and ordering flow.', 'Animated introduction and receipt experience.', 'Backend and database foundations for order handling.']
   }
 ]
 
 const experiences = [
   {
-    date: 'CURRENT', role: 'AI Intern',
+    date: 'COMPLETED', role: 'AI Intern',
     company: 'Marelli Motherson Automotive Lighting India Pvt. Ltd.',
     summary: 'Contributing to AI and computer-vision initiatives in an automotive environment.',
     points: [
@@ -409,9 +411,14 @@ function ProjectCarousel({ onOpen }: { onOpen: (project: Project) => void }) {
                 <button
                   className="slide-project-visual"
                   onClick={() => {
-                    if (i !== activeIndex) moveTo(i)
-                    else onOpen(project)
-                  }}
+    if (project.link) {
+      window.open(project.link, '_blank', 'noopener,noreferrer')
+    } else if (i !== activeIndex) {
+      moveTo(i)
+    } else {
+      onOpen(project)
+    }
+  }}
                   aria-label={i === activeIndex ? `View ${project.name} details` : `Select ${project.name}`}
                 >
                   <ProjectVisual type={project.preview} accent={project.accent} />
@@ -513,9 +520,10 @@ export default function App() {
     <section className="experience-section section-pad" id="experience">
       <div className="section-label"><span>02 / WHERE I’VE BEEN</span><span>EXPERIENCE & LEARNING</span></div>
       <FadeIn><div className="section-heading-row"><h2>Learning<br /><em>in the real world.</em></h2><p>Every experience adds a new lens — on technology, teamwork and the details that make a solution work.</p></div></FadeIn>
-      <div className="experience-list">{experiences.map((item, i) => <FadeIn key={item.company} delay={i * .12}><article className="experience-item">
+      <div className="experience-list">{experiences.map((item, i) => <FadeIn key={item.company} delay={i * .12}><article className={`experience-item ${i === 0 ? "experience-item-marelli" : ""}`}>
         <div className="experience-date">{item.date}<span>{item.tag}</span></div>
-        <div className="experience-content"><p className="eyebrow">{item.company}</p><h3>{item.role}</h3><p className="experience-summary">{item.summary}</p><ul>{item.points.map(p => <li key={p}>{p}</li>)}</ul>{i === 0 && <MarelliProjectCarousel />}</div>
+        <div className="experience-content"><p className="eyebrow">{item.company}</p><h3>{item.role}</h3><p className="experience-summary">{item.summary}</p><ul>{item.points.map(p => <li key={p}>{p}</li>)}</ul></div>
+        {i === 0 && <div className="experience-showcase-column"><MarelliProjectCarousel /></div>}
         <div className="experience-icon">{i === 0 ? <Cpu size={26} /> : <Terminal size={26} />}</div>
       </article></FadeIn>)}</div>
       <div className="marelli-note"><span className="note-mark"><Sparkles size={18} /></span><p><strong>Inside the automotive AI space</strong> — exploring how vision-based inspection can support consistent identification and evaluation of automotive parts.</p></div>
